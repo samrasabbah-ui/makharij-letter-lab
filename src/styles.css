@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: "Reem Kufi", "Readex Pro", system-ui, sans-serif;
+  --font-display: "El Messiri", "Readex Pro", system-ui, sans-serif;
   --font-sans: "Readex Pro", system-ui, sans-serif;
   --font-quran: "Amiri Quran", "Amiri", serif;
 
@@ -150,6 +150,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
+    overflow-x: clip;
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
@@ -164,7 +165,6 @@
 
 @utility font-quran {
   font-family: var(--font-quran);
-  line-height: 2.3;
 }
 
 @utility bg-hero {

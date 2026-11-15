@@ -27,7 +27,7 @@ export function LetterTile({
         selected ? cn(s.solid, "border-transparent shadow-lift") : cn(s.soft, "border-transparent hover:shadow-soft"),
       )}
     >
-      <span className={cn("font-quran leading-none", size === "md" ? "text-4xl" : "text-2xl", !selected && s.text)}>
+      <span className={cn("font-quran leading-[1.4]", size === "md" ? "text-4xl" : "text-2xl", !selected && s.text)}>
         {letter.char}
       </span>
       {size === "md" && (
@@ -43,7 +43,7 @@ export function LetterChip({ letter }: { letter: Letter }) {
   const s = REGION_STYLES[regionOfLetter(letter).id];
   return (
     <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs", s.soft)}>
-      <span className={cn("font-quran text-lg leading-none", s.text)}>{letter.char}</span>
+      <span className={cn("font-quran text-xl leading-[1.6]", s.text)}>{letter.char}</span>
       <span className="text-foreground/80">{letter.name}</span>
     </span>
   );

@@ -50,7 +50,7 @@ function LessonPage() {
             الدرس {(index + 1).toLocaleString("ar-EG")} من {LESSONS.length.toLocaleString("ar-EG")}
           </p>
           <h1 className={cn("mt-1 text-3xl md:text-4xl", s ? s.text : "text-primary")}>{lesson.title}</h1>
-          <p className="mt-1 font-display text-lg text-foreground/80">التلاوة: {lesson.recitation}</p>
+          <p className="mt-1 text-base text-foreground/80">التلاوة: {lesson.recitation}</p>
           <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-card">
             <div
               className={cn("h-full rounded-full", s ? s.solid : "bg-primary")}
@@ -66,7 +66,7 @@ function LessonPage() {
             <Target className="size-5 text-shafatan" /> الأهداف
           </h2>
           <p className="mb-2 text-sm text-muted-foreground">يتوقّع من الطلبة في نهاية الدرس أن يكونوا قادرين على:</p>
-          <ol className="list-inside list-decimal space-y-1 text-[16px] leading-7">
+          <ol className="list-inside list-[arabic-indic] space-y-1 text-[16px] leading-7">
             {lesson.objectives.map((o) => (
               <li key={o}>{o}</li>
             ))}

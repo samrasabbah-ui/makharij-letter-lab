@@ -23,11 +23,11 @@ function LessonsPage() {
   return (
     <div>
       <PageHeader eyebrow="الوحدة كاملة" title="الدروس" description="كل درس فيه الأهداف، والشرح، والرسوم من الكتاب، وتدريبات تتحقق منها بنفسك." />
-      <ol className="mx-auto grid max-w-5xl gap-4 px-4 md:grid-cols-2">
+      <ol className="mx-auto grid max-w-5xl grid-cols-1 gap-4 px-4 md:grid-cols-2">
         {LESSONS.map((l, i) => {
           const s = l.region ? REGION_STYLES[l.region] : null;
           return (
-            <li key={l.id}>
+            <li key={l.id} className="min-w-0">
               <Link
                 to="/lessons/$lessonId"
                 params={{ lessonId: l.id }}

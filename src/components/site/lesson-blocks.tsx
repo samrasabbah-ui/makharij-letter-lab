@@ -154,7 +154,7 @@ function NoteBox({ block }: { block: Extract<Block, { type: "note" }> }) {
 
 function VerseText({ verse }: { verse: Verse }) {
   return (
-    <p className="font-quran text-[23px] text-foreground">
+    <p className="font-quran text-[23px] leading-[2.3] text-foreground">
       <span className="text-primary">﴿</span>
       {verse.segments.map((seg, i) => (
         <span key={i}>
@@ -333,7 +333,7 @@ function Nashid({ lines }: { lines: [string, string][] }) {
       </h3>
       <div className="space-y-3">
         {lines.map(([a, b], i) => (
-          <div key={i} className="grid gap-1 font-quran text-[22px] sm:grid-cols-2 sm:gap-6">
+          <div key={i} className="grid gap-1 font-quran text-[22px] leading-[2] sm:grid-cols-2 sm:gap-6">
             <p>{a}</p>
             <p className="ps-6 sm:ps-0">{b}</p>
           </div>
@@ -390,7 +390,7 @@ function PronunciationCheck({ block }: { block: Extract<Block, { type: "pronunci
   const [picked, setPicked] = useState<boolean | null>(null);
   const [showTable, setShowTable] = useState(false);
   const done = idx >= order.length;
-  const card = done ? null : deck[order[idx]];
+  const card = done ? null : deck[order[idx]!];
 
   const answer = (ok: boolean) => {
     if (picked !== null || !card) return;
@@ -526,7 +526,7 @@ const GHUNNA = [
 
 function GhunnaLevels() {
   const [sel, setSel] = useState(0);
-  const g = GHUNNA[sel];
+  const g = GHUNNA[sel]!;
   return (
     <section className="rounded-2xl border-2 border-khayshum/30 bg-card p-5 shadow-soft">
       <SectionTitle>مراتب الغنّة</SectionTitle>

@@ -36,7 +36,7 @@ function Index() {
       <section className="relative overflow-hidden bg-hero text-primary-foreground">
         <div className="pattern-star absolute inset-0 opacity-60" />
         <div className="relative mx-auto grid max-w-5xl gap-8 px-4 pb-12 pt-10 md:grid-cols-[1.1fr_1fr] md:items-center md:py-16">
-          <div>
+          <div className="min-w-0">
             <p className="inline-flex rounded-full bg-primary-foreground/10 px-3 py-1 text-xs">
               كتاب التلاوة · الصف التاسع
             </p>
@@ -67,7 +67,7 @@ function Index() {
               ))}
             </dl>
           </div>
-          <Link to="/map" className="group relative block">
+          <Link to="/map" className="group relative block min-w-0">
             <div className="animate-float overflow-hidden rounded-3xl border-4 border-primary-foreground/15 bg-card shadow-lift">
               <img src={bookImage("p5_1")} alt="المخارج الرئيسة للحروف العربية" className="w-full" />
             </div>
@@ -145,11 +145,11 @@ function Index() {
             كل الدروس
           </Link>
         </div>
-        <ol className="mt-5 grid gap-3 md:grid-cols-2">
+        <ol className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
           {LESSONS.map((l, i) => {
             const s = l.region ? REGION_STYLES[l.region] : null;
             return (
-              <li key={l.id}>
+              <li key={l.id} className="min-w-0">
                 <Link
                   to="/lessons/$lessonId"
                   params={{ lessonId: l.id }}

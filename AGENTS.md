@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Lesson content, letters and makharij live as typed data in `src/lib/makharij.ts` and `src/lib/lessons.ts`; pages render from that data so content edits never touch components.
+- Quranic verses are stored as word-level segments; highlight whole words only, because splitting inside an Arabic word breaks letter joining.
+- Textbook diagrams are Lovable Assets pointers in `src/assets/book/`, resolved by key through `src/lib/book-images.ts`.
+- Randomized quiz/game content is generated after hydration (in effects) so server and client markup match.
