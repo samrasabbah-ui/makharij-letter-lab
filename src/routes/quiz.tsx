@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Check, RotateCcw, Trophy, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/site/site-shell";
@@ -7,7 +7,11 @@ import { LETTERS, REGIONS, REGION_STYLES, makhrajById, regionOfLetter, type Lett
 import { buildQuiz, isCorrectRegion, shuffle, type QuizQuestion } from "@/lib/quiz";
 import { cn } from "@/lib/utils";
 
+type QuizMode = "quiz" | "sort";
+
 export const Route = createFileRoute("/quiz")({
+  validateSearch: (search: Record<string, unknown>): { mode?: QuizMode } =>
+    search["mode"] === "sort" ? { mode: "sort" } : {},
   head: () => ({
     meta: [
       { title: "اختبر نفسك في مخارج الحروف — أسئلة ولعبة تصنيف" },
@@ -22,7 +26,10 @@ export const Route = createFileRoute("/quiz")({
 });
 
 function QuizPage() {
-  const [mode, setMode] = useState<"quiz" | "sort">("quiz");
+  const mode: QuizMode = Route.useSearch().mode ?? "quiz";
+  const navigate = useNavigate({ from: "/quiz" });
+  const setMode = (m: QuizMode) =>
+    navigate({ search: m === "sort" ? { mode: "sort" } : {}, replace: true, resetScroll: false });
   return (
     <div>
       <PageHeader eyebrow="اختبر نفسك" title="هل أتقنت مخارج الحروف؟" description="اختر نوع التحدي: أسئلة متنوعة من الدروس، أو لعبة سريعة لتصنيف الحروف." />

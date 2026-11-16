@@ -88,6 +88,7 @@ export function LessonBlock({ block }: { block: Block }) {
       return (
         <Link
           to={block.to}
+          search={block.mode ? { mode: block.mode } : {}}
           className="group flex items-center justify-between gap-4 rounded-2xl bg-hero p-5 text-primary-foreground shadow-lift"
         >
           <span>

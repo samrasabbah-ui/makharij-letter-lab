@@ -26,7 +26,7 @@ export type Block =
   | { type: "makharij"; ids: string[] }
   | { type: "pronunciation"; title: string; reason: string; pairs: { right: string; wrong: string; verse?: string }[] }
   | { type: "ghunna" }
-  | { type: "cta"; to: "/map" | "/quiz" | "/letters"; label: string; text: string };
+  | { type: "cta"; to: "/map" | "/quiz" | "/letters"; mode?: "sort"; label: string; text: string };
 
 export type Lesson = {
   id: string;
@@ -570,6 +570,7 @@ export const LESSONS: Lesson[] = [
       {
         type: "cta",
         to: "/quiz",
+        mode: "sort",
         label: "لعبة التصنيف",
         text: "صنّف كل حرف في مخرجه الرئيس، واجمع أعلى نتيجة.",
       },
