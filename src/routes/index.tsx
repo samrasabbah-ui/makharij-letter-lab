@@ -27,6 +27,7 @@ const TOOLS = [
   { to: "/letters", title: "مستكشف الحروف", text: "اضغط على أي حرف لترى مخرجه ورسمه التوضيحي.", icon: Type },
   { to: "/map", title: "الخريطة التفاعلية", text: "اكتشف المخارج السبعة عشر على رسم الفم والحلق.", icon: Map },
   { to: "/quiz", title: "اختبر نفسك", text: "أسئلة متجددة ولعبة لتصنيف الحروف في مخارجها.", icon: Gamepad2 },
+  { to: "/tutor", title: "المعلّم الذكي", text: "اكتب ما يصعب عليك، واحصل على شرح وتمارين مخصّصة لك.", icon: Sparkles },
 ] as const;
 
 function Index() {
@@ -178,7 +179,7 @@ function Index() {
       {/* Tools */}
       <section className="mx-auto max-w-5xl px-4 pt-12">
         <h2 className="text-2xl md:text-3xl">تعلّم باللعب</h2>
-        <div className="mt-5 grid gap-3 md:grid-cols-3">
+        <div className="mt-5 grid gap-3 md:grid-cols-2">
           {TOOLS.map((t) => (
             <Link
               key={t.to}

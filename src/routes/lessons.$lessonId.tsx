@@ -77,6 +77,19 @@ function LessonPage() {
           <LessonBlock key={`${lesson.id}-${i}`} block={b} />
         ))}
 
+        <Link
+          to="/tutor"
+          search={{ lesson: lesson.id }}
+          className="flex items-center gap-3 rounded-2xl border border-dashed border-primary/40 bg-primary-soft p-4"
+        >
+          <Sparkles className="size-5 shrink-0 text-primary" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-medium text-primary">هل يصعب عليك شيء في هذا الدرس؟</span>
+            <span className="block text-xs text-muted-foreground">اكتب ملاحظتك للمعلّم الذكي ليشرح لك ويعطيك تمارين.</span>
+          </span>
+          <ArrowLeft className="size-4 shrink-0 text-primary" />
+        </Link>
+
         <nav className="grid grid-cols-2 gap-3 pt-4">
           {prev ? (
             <Link

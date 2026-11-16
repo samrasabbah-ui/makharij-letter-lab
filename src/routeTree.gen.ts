@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as LettersRouteImport } from './routes/letters'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as QuizRouteImport } from './routes/quiz'
+import { Route as TutorRouteImport } from './routes/tutor'
 import { Route as LessonsIndexRouteImport } from './routes/lessons.index'
 import { Route as LessonsLessonIdRouteImport } from './routes/lessons.$lessonId'
 
@@ -36,6 +37,11 @@ const QuizRoute = QuizRouteImport.update({
   path: '/quiz',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TutorRoute = TutorRouteImport.update({
+  id: '/tutor',
+  path: '/tutor',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LessonsIndexRoute = LessonsIndexRouteImport.update({
   id: '/lessons/',
   path: '/lessons/',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/letters': typeof LettersRoute
   '/map': typeof MapRoute
   '/quiz': typeof QuizRoute
+  '/tutor': typeof TutorRoute
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
   '/lessons/': typeof LessonsIndexRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/letters': typeof LettersRoute
   '/map': typeof MapRoute
   '/quiz': typeof QuizRoute
+  '/tutor': typeof TutorRoute
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
   '/lessons': typeof LessonsIndexRoute
 }
@@ -69,21 +77,36 @@ export interface FileRoutesById {
   '/letters': typeof LettersRoute
   '/map': typeof MapRoute
   '/quiz': typeof QuizRoute
+  '/tutor': typeof TutorRoute
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
   '/lessons/': typeof LessonsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/letters' | '/map' | '/quiz' | '/lessons/$lessonId' | '/lessons/'
+    | '/'
+    | '/letters'
+    | '/map'
+    | '/quiz'
+    | '/tutor'
+    | '/lessons/$lessonId'
+    | '/lessons/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/letters' | '/map' | '/quiz' | '/lessons/$lessonId' | '/lessons'
+  to:
+    | '/'
+    | '/letters'
+    | '/map'
+    | '/quiz'
+    | '/tutor'
+    | '/lessons/$lessonId'
+    | '/lessons'
   id:
     | '__root__'
     | '/'
     | '/letters'
     | '/map'
     | '/quiz'
+    | '/tutor'
     | '/lessons/$lessonId'
     | '/lessons/'
   fileRoutesById: FileRoutesById
@@ -93,6 +116,7 @@ export interface RootRouteChildren {
   LettersRoute: typeof LettersRoute
   MapRoute: typeof MapRoute
   QuizRoute: typeof QuizRoute
+  TutorRoute: typeof TutorRoute
   LessonsLessonIdRoute: typeof LessonsLessonIdRoute
   LessonsIndexRoute: typeof LessonsIndexRoute
 }
@@ -127,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QuizRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tutor': {
+      id: '/tutor'
+      path: '/tutor'
+      fullPath: '/tutor'
+      preLoaderRoute: typeof TutorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lessons/': {
       id: '/lessons/'
       path: '/lessons'
@@ -149,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   LettersRoute: LettersRoute,
   MapRoute: MapRoute,
   QuizRoute: QuizRoute,
+  TutorRoute: TutorRoute,
   LessonsLessonIdRoute: LessonsLessonIdRoute,
   LessonsIndexRoute: LessonsIndexRoute,
 }

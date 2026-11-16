@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { BookOpen, Gamepad2, Home, Map, Type } from "lucide-react";
+import { BookOpen, Gamepad2, Home, Map, Sparkles, Type } from "lucide-react";
 
 const NAV = [
   { to: "/", label: "الرئيسية", icon: Home },
@@ -7,6 +7,7 @@ const NAV = [
   { to: "/letters", label: "الحروف", icon: Type },
   { to: "/map", label: "الخريطة", icon: Map },
   { to: "/quiz", label: "اختبر نفسك", icon: Gamepad2 },
+  { to: "/tutor", label: "المعلّم", icon: Sparkles },
 ] as const;
 
 export function SiteHeader() {
@@ -42,15 +43,15 @@ export function SiteHeader() {
 export function BottomNav() {
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
-      <div className="mx-auto grid max-w-md grid-cols-5">
+      <div className="mx-auto grid max-w-md grid-cols-6">
         {NAV.map((n) => (
           <Link
             key={n.to}
             to={n.to}
             activeOptions={{ exact: n.to === "/" }}
-            className="group flex flex-col items-center gap-0.5 py-2 text-[11px] text-muted-foreground data-[status=active]:text-primary"
+            className="group flex min-w-0 flex-col items-center gap-0.5 whitespace-nowrap py-2 text-[11px] text-muted-foreground data-[status=active]:text-primary"
           >
-            <span className="grid h-7 w-12 place-items-center rounded-full transition-colors group-data-[status=active]:bg-primary-soft">
+            <span className="grid h-7 w-11 place-items-center rounded-full transition-colors group-data-[status=active]:bg-primary-soft">
               <n.icon className="size-[18px]" />
             </span>
             {n.label}
