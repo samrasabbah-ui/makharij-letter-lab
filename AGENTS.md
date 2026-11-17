@@ -34,3 +34,4 @@ use the editor.
 - Quranic verses are stored as word-level segments; highlight whole words only, because splitting inside an Arabic word breaks letter joining.
 - Textbook diagrams are Lovable Assets pointers in `src/assets/book/`, resolved by key through `src/lib/book-images.ts`.
 - Randomized quiz/game content is generated after hydration (in effects) so server and client markup match.
+- The AI tutor (`/tutor`) builds its instructions from the textbook data in `src/lib/tutor.ts` and returns strict JSON validated there, so its answers stay within the unit and render as structured cards; students' notes are kept in the browser only (no accounts).

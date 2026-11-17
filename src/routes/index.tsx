@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, BookOpen, Gamepad2, Map, Type } from "lucide-react";
+import { ArrowLeft, BookOpen, Gamepad2, Map, Sparkles, Type } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { bookImage } from "@/lib/book-images";
 import { LESSONS } from "@/lib/lessons";

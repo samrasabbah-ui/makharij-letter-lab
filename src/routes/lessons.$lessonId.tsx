@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Target } from "lucide-react";
+import { ArrowLeft, ArrowRight, Sparkles, Target } from "lucide-react";
 import { LessonBlock } from "@/components/site/lesson-blocks";
 import { LESSONS, lessonById } from "@/lib/lessons";
 import { REGION_STYLES } from "@/lib/makharij";
