@@ -15,6 +15,7 @@ import {
   type RegionId,
 } from "@/lib/makharij";
 import { cn } from "@/lib/utils";
+import { letterAudio, letterVideo } from "@/lib/letter-media";
 
 export const Route = createFileRoute("/letters")({
   head: () => ({
@@ -42,9 +43,22 @@ function LettersPage() {
   const shown = LETTERS.filter((l) => filter === "all" || regionOfLetter(l).id === filter);
   const siblings = makhraj.letterIds.filter((id) => id !== letter.id).map(letterById);
 
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const sayLetter = (id: string) => {
+    const url = letterAudio(id);
+    audioRef.current?.pause();
+    if (url) {
+      window.speechSynthesis?.cancel();
+      const a = new Audio(url);
+      audioRef.current = a;
+      void a.play().catch(() => speak(letterById(id).test));
+    } else speak(letterById(id).test);
+  };
+  const recorded = Boolean(letterAudio(letter.id));
+  const video = letterVideo(letter.id);
   const pick = (id: string) => {
     setSelected(id);
-    speak(letterById(id).test);
+    sayLetter(id);
     requestAnimationFrame(() => {
       const el = detailRef.current;
       if (el && el.getBoundingClientRect().top < 60) el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -70,9 +84,9 @@ function LettersPage() {
                 <p className="mt-1 text-sm text-muted-foreground">
                   اختبره بالنطق: <span className="font-quran text-xl text-foreground">{letter.test}</span>
                 </p>
-                {supported && (
+                {(supported || recorded) && (
                   <div className="mt-2 flex flex-wrap gap-2">
-                    <button type="button" onClick={() => speak(letter.test)} className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm", s.solid, speaking && "animate-pulse")}>
+                    <button type="button" onClick={() => sayLetter(letter.id)} className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm", s.solid, speaking && "animate-pulse")}>
                       <Volume2 className="size-4" /> استمع: <span className="font-quran text-lg leading-none">{letter.test}</span>
                     </button>
                     <button type="button" onClick={() => speak(letter.example)} className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5 text-sm">
@@ -80,6 +94,7 @@ function LettersPage() {
                     </button>
                   </div>
                 )}
+                {recorded && <p className="mt-1 text-xs text-muted-foreground">نطق مسجَّل بصوت قارئ</p>}
               </div>
             </div>
             <div className="space-y-3 p-5">
@@ -99,6 +114,12 @@ function LettersPage() {
                     </button>
                   ))}
                 </p>
+              )}
+              {video && (
+                <figure className="overflow-hidden rounded-2xl border bg-muted">
+                  <video key={video} src={video} controls playsInline preload="metadata" className="aspect-[476/360] w-full" />
+                  <figcaption className="p-2 text-center text-xs text-muted-foreground">شرح مصوَّر لمخرج {letter.name}</figcaption>
+                </figure>
               )}
               <BookFigure image={letter.image} caption={`مخرج ${letter.name}`} />
               <Link
