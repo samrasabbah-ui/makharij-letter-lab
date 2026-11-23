@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Volume2 } from "lucide-react";
+import { useSpeak } from "@/hooks/use-speak";
 import { BookFigure } from "@/components/site/book-figure";
 import { LetterTile } from "@/components/site/letter-tile";
 import { PageHeader } from "@/components/site/site-shell";
@@ -33,6 +34,7 @@ function LettersPage() {
   const [filter, setFilter] = useState<RegionId | "all">("all");
   const [selected, setSelected] = useState("ba");
   const detailRef = useRef<HTMLDivElement>(null);
+  const { speak, speaking, supported } = useSpeak();
   const letter = letterById(selected);
   const region = regionOfLetter(letter);
   const makhraj = makhrajById(letter.makhrajId);
@@ -42,6 +44,7 @@ function LettersPage() {
 
   const pick = (id: string) => {
     setSelected(id);
+    speak(letterById(id).test);
     requestAnimationFrame(() => {
       const el = detailRef.current;
       if (el && el.getBoundingClientRect().top < 60) el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -67,6 +70,16 @@ function LettersPage() {
                 <p className="mt-1 text-sm text-muted-foreground">
                   اختبره بالنطق: <span className="font-quran text-xl text-foreground">{letter.test}</span>
                 </p>
+                {supported && (
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <button type="button" onClick={() => speak(letter.test)} className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm", s.solid, speaking && "animate-pulse")}>
+                      <Volume2 className="size-4" /> استمع: <span className="font-quran text-lg leading-none">{letter.test}</span>
+                    </button>
+                    <button type="button" onClick={() => speak(letter.example)} className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5 text-sm">
+                      <Volume2 className="size-4" /> المثال
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
             <div className="space-y-3 p-5">
