@@ -6,12 +6,12 @@ describe("uploaded letter recordings", () => {
     "tta", "ta", "lam", "dad", "shin", "ya", "jim", "kaf", "qaf",
     "kha", "hha", "ayn", "ha", "hamza", "ya-madd", "waw-madd", "alif",
     "dal", "dhal", "nun", "ra", "sad", "sin", "tha", "zay", "zza",
-    "fa", "ba", "mim", "waw",
+    "fa", "ba", "mim", "waw", "ghayn",
   ])("resolves the recording for %s", (id) => {
     expect(letterAudio(id)).toMatch(new RegExp(`/__l5e/assets-v1/[^/]+/(makhraj_)?${id}\\.mp3$`));
   });
 
   it("leaves unprovided letters on the existing fallback", () => {
-    expect(letterAudio("ghayn")).toBeUndefined();
+    expect(letterAudio("unprovided-letter")).toBeUndefined();
   });
 });
