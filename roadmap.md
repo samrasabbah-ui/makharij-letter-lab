@@ -11,3 +11,9 @@
 
 - [x] Identify the new uploaded clip and extract the missing letter pronunciation.
 - [x] Add the recording and verify playback in the letter explorer.
+
+# Open educational resource license
+
+- [x] Add the resource, license, AI disclosure, audio-source, code-license, and citation data.
+- [x] Create the license page and link it from the main navigation and footer.
+- [x] Test the license rules, copy action, navigation, and external links.

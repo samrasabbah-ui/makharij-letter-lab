@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LettersRouteImport } from './routes/letters'
+import { Route as LicenseRouteImport } from './routes/license'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as TutorRouteImport } from './routes/tutor'
@@ -25,6 +26,11 @@ const IndexRoute = IndexRouteImport.update({
 const LettersRoute = LettersRouteImport.update({
   id: '/letters',
   path: '/letters',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LicenseRoute = LicenseRouteImport.update({
+  id: '/license',
+  path: '/license',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MapRoute = MapRouteImport.update({
@@ -56,6 +62,7 @@ const LessonsLessonIdRoute = LessonsLessonIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/letters': typeof LettersRoute
+  '/license': typeof LicenseRoute
   '/map': typeof MapRoute
   '/quiz': typeof QuizRoute
   '/tutor': typeof TutorRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/letters': typeof LettersRoute
+  '/license': typeof LicenseRoute
   '/map': typeof MapRoute
   '/quiz': typeof QuizRoute
   '/tutor': typeof TutorRoute
@@ -75,6 +83,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/letters': typeof LettersRoute
+  '/license': typeof LicenseRoute
   '/map': typeof MapRoute
   '/quiz': typeof QuizRoute
   '/tutor': typeof TutorRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/letters'
+    | '/license'
     | '/map'
     | '/quiz'
     | '/tutor'
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/letters'
+    | '/license'
     | '/map'
     | '/quiz'
     | '/tutor'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/letters'
+    | '/license'
     | '/map'
     | '/quiz'
     | '/tutor'
@@ -114,6 +126,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LettersRoute: typeof LettersRoute
+  LicenseRoute: typeof LicenseRoute
   MapRoute: typeof MapRoute
   QuizRoute: typeof QuizRoute
   TutorRoute: typeof TutorRoute
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/letters'
       fullPath: '/letters'
       preLoaderRoute: typeof LettersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/license': {
+      id: '/license'
+      path: '/license'
+      fullPath: '/license'
+      preLoaderRoute: typeof LicenseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/map': {
@@ -178,6 +198,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LettersRoute: LettersRoute,
+  LicenseRoute: LicenseRoute,
   MapRoute: MapRoute,
   QuizRoute: QuizRoute,
   TutorRoute: TutorRoute,

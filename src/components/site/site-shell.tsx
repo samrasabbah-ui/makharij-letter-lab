@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { BookOpen, Gamepad2, Home, Map, Sparkles, Type } from "lucide-react";
+import { BookOpen, Gamepad2, Home, Map, Scale, Sparkles, Type } from "lucide-react";
+import { CONTENT_LICENSE, RESOURCE } from "@/lib/license";
 
 const NAV = [
   { to: "/", label: "الرئيسية", icon: Home },
@@ -8,6 +9,7 @@ const NAV = [
   { to: "/map", label: "الخريطة", icon: Map },
   { to: "/quiz", label: "اختبر نفسك", icon: Gamepad2 },
   { to: "/tutor", label: "المعلّم", icon: Sparkles },
+  { to: "/license", label: "الترخيص", icon: Scale },
 ] as const;
 
 export function SiteHeader() {
@@ -43,7 +45,7 @@ export function SiteHeader() {
 export function BottomNav() {
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
-      <div className="mx-auto grid max-w-md grid-cols-6">
+      <div className="mx-auto grid max-w-md grid-cols-7">
         {NAV.map((n) => (
           <Link
             key={n.to}
@@ -65,7 +67,33 @@ export function BottomNav() {
 export function SiteFooter() {
   return (
     <footer className="mx-auto max-w-5xl px-4 pb-28 pt-10 text-center text-xs text-muted-foreground md:pb-10">
-      محتوى مأخوذ من مادة كتاب التلاوة للصف التاسع — وحدة مخارج الحروف.
+      <p>محتوى مأخوذ من مادة كتاب التلاوة للصف التاسع — وحدة مخارج الحروف.</p>
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 leading-6">
+        <Link to="/license" className="font-medium text-primary hover:underline">
+          {RESOURCE.name}
+        </Link>
+        <span aria-hidden="true">|</span>
+        <span>إعداد {RESOURCE.author}</span>
+        <span aria-hidden="true">|</span>
+        <a
+          href={CONTENT_LICENSE.url}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="font-semibold text-primary hover:underline"
+          dir="ltr"
+        >
+          {CONTENT_LICENSE.shortName}
+        </a>
+        <a
+          href={CONTENT_LICENSE.url}
+          target="_blank"
+          rel="noreferrer noopener"
+          aria-label="شعار ورابط رخصة CC BY-SA 4.0"
+          className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <img src={CONTENT_LICENSE.badgeUrl} alt="" className="h-[22px] w-[62px]" />
+        </a>
+      </div>
     </footer>
   );
 }
