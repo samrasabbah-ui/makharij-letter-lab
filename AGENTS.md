@@ -36,3 +36,4 @@ use the editor.
 - Extracted letter recordings use asset pointer filenames matching letter IDs, so the existing media resolver associates uploads without changing lesson content.
 - Randomized quiz/game content is generated after hydration (in effects) so server and client markup match.
 - The AI tutor (`/tutor`) builds its instructions from the textbook data in `src/lib/tutor.ts` and returns strict JSON validated there, so its answers stay within the unit and render as structured cards; students' notes are kept in the browser only (no accounts).
+- Licensing, attribution, AI disclosure and audio-source facts live in `src/lib/license.ts`; the /license page and footer render from it so legal copy stays consistent.
