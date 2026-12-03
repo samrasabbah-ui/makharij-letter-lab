@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Sparkles, Target } from "lucide-react";
 import { LessonBlock } from "@/components/site/lesson-blocks";
+import { LessonQuiz } from "@/components/site/lesson-quiz";
 import { LESSONS, lessonById } from "@/lib/lessons";
 import { REGION_STYLES } from "@/lib/makharij";
 import { cn } from "@/lib/utils";
@@ -36,7 +37,8 @@ export const Route = createFileRoute("/lessons/$lessonId")({
 
 function LessonPage() {
   const { lessonId } = Route.useLoaderData();
-  const lesson = lessonById(lessonId)!;
+  const lesson = lessonById(lessonId);
+  if (!lesson) throw notFound();
   const index = LESSONS.findIndex((l) => l.id === lesson.id);
   const prev = LESSONS[index - 1];
   const next = LESSONS[index + 1];
@@ -89,6 +91,8 @@ function LessonPage() {
           </span>
           <ArrowLeft className="size-4 shrink-0 text-primary" />
         </Link>
+
+        <LessonQuiz key={lesson.id} questions={lesson.quiz} />
 
         <nav className="grid grid-cols-2 gap-3 pt-4">
           {prev ? (

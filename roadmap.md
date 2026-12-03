@@ -17,3 +17,8 @@
 - [x] Add the resource, license, AI disclosure, audio-source, code-license, and citation data.
 - [x] Create the license page and link it from the main navigation and footer.
 - [x] Test the license rules, copy action, navigation, and external links.
+
+# End-of-lesson quizzes
+
+- [x] Add textbook-based questions to every lesson and an interactive quiz with feedback, score, and retry.
+- [x] Verify scoring, lesson navigation, and phone/desktop interaction.

@@ -31,6 +31,7 @@ use the editor.
 
 ## Project rules
 - Lesson content, letters and makharij live as typed data in `src/lib/makharij.ts` and `src/lib/lessons.ts`; pages render from that data so content edits never touch components.
+- End-of-lesson questions live on the typed lesson data; the shared quiz resets by lesson ID and scores only the first answer per question so navigation and repeated taps cannot carry or inflate results.
 - Quranic verses are stored as word-level segments; highlight whole words only, because splitting inside an Arabic word breaks letter joining.
 - Textbook diagrams are Lovable Assets pointers in `src/assets/book/`, resolved by key through `src/lib/book-images.ts`.
 - Extracted letter recordings use asset pointer filenames matching letter IDs, so the existing media resolver associates uploads without changing lesson content.
