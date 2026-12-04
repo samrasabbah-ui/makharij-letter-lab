@@ -14,6 +14,7 @@ const buttonVariants = cva(
         outline: "border border-input bg-card shadow-sm hover:bg-muted",
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-muted",
+        tile: "",
         hero: "bg-gold text-foreground shadow-lift hover:brightness-105 font-semibold",
         heroOutline: "border border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10",
         accent: "bg-accent text-accent-foreground shadow hover:bg-accent/90",

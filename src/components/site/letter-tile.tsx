@@ -1,6 +1,7 @@
 import type { Letter } from "@/lib/makharij";
 import { REGION_STYLES, regionOfLetter } from "@/lib/makharij";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 export function LetterTile({
   letter,
@@ -16,26 +17,27 @@ export function LetterTile({
   const region = regionOfLetter(letter);
   const s = REGION_STYLES[region.id];
   return (
-    <button
+    <Button
+      variant="tile"
       type="button"
       onClick={onClick}
       aria-pressed={selected}
       aria-label={letter.name}
       className={cn(
-        "relative flex flex-col items-center justify-center rounded-2xl border-2 transition-all active:scale-95",
-        size === "md" ? "aspect-square gap-0.5" : "h-14 min-w-14 px-2",
+        "relative flex flex-col items-center justify-center whitespace-normal rounded-2xl border-2 p-0 transition-all active:scale-95",
+        size === "md" ? "aspect-square h-auto min-h-26 w-full" : "h-14 min-w-14 px-2",
         selected ? cn(s.solid, "border-transparent shadow-lift") : cn(s.soft, "border-transparent hover:shadow-soft"),
       )}
     >
-      <span className={cn("font-quran leading-[1.4]", size === "md" ? "text-4xl" : "text-2xl", !selected && s.text)}>
+      <span className={cn("font-quran leading-[1.4]", size === "md" ? "-translate-y-6 text-4xl" : "text-2xl", !selected && s.text)}>
         {letter.char}
       </span>
       {size === "md" && (
-        <span className={cn("text-[10px] leading-tight", selected ? "opacity-90" : "text-muted-foreground")}>
+        <span className={cn("absolute inset-x-1 bottom-2 text-center text-[11px] leading-4", selected ? "opacity-90" : "text-muted-foreground")}>
           {letter.name.replace("الواو ", "واو ").replace("الياء ", "ياء ")}
         </span>
       )}
-    </button>
+    </Button>
   );
 }
 
