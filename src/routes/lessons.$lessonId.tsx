@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Sparkles, Target } from "lucide-react";
 import { LessonBlock } from "@/components/site/lesson-blocks";
 import { LessonQuiz } from "@/components/site/lesson-quiz";
+import { LessonAudio } from "@/components/site/lesson-audio";
 import { LESSONS, lessonById } from "@/lib/lessons";
 import { REGION_STYLES } from "@/lib/makharij";
 import { cn } from "@/lib/utils";
@@ -75,9 +76,11 @@ function LessonPage() {
           </ol>
         </section>
 
-        {lesson.blocks.map((b, i) => (
-          <LessonBlock key={`${lesson.id}-${i}`} block={b} />
-        ))}
+        <LessonAudio key={lesson.id}>
+          {lesson.blocks.map((b, i) => (
+            <LessonBlock key={`${lesson.id}-${i}`} block={b} />
+          ))}
+        </LessonAudio>
 
         <Link
           to="/tutor"

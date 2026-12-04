@@ -16,7 +16,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BookFigure } from "./book-figure";
-import { LetterChip, LetterTile } from "./letter-tile";
+import { LetterTile } from "./letter-tile";
+import { LessonLetter, LessonText } from "./lesson-audio";
 import type { Block, Verse } from "@/lib/lessons";
 import {
   LETTERS,
@@ -37,7 +38,7 @@ export function LessonBlock({ block }: { block: Block }) {
           {block.title && <SectionTitle>{block.title}</SectionTitle>}
           {block.paragraphs.map((p, i) => (
             <p key={i} className="text-[17px] leading-8 text-foreground/90">
-              {p}
+              <LessonText text={p} />
             </p>
           ))}
         </section>
@@ -52,7 +53,7 @@ export function LessonBlock({ block }: { block: Block }) {
                 <span className="mt-1 grid size-7 shrink-0 place-items-center rounded-full bg-primary-soft text-sm font-semibold text-primary">
                   {block.ordered ? (i + 1).toLocaleString("ar-EG") : "•"}
                 </span>
-                <span className="text-foreground/90">{item}</span>
+                <span className="text-foreground/90"><LessonText text={item} /></span>
               </li>
             ))}
           </ol>
@@ -134,7 +135,7 @@ function NoteBox({ block }: { block: Extract<Block, { type: "note" }> }) {
       <ul className="space-y-2">
         {block.items.map((t, i) => (
           <li key={i} className="text-[16px] leading-8 text-foreground/90">
-            {t}
+            <LessonText text={t} />
           </li>
         ))}
       </ul>
@@ -204,7 +205,7 @@ function Training({ block }: { block: Extract<Block, { type: "verses" }> }) {
                       const m = makhrajById(l.makhrajId);
                       return (
                         <span key={j} className="inline-flex flex-col items-start gap-0.5">
-                          <LetterChip letter={l} />
+                          <LessonLetter letter={l} />
                           <span className="ps-2 text-[11px] text-muted-foreground">
                             {shortPlace(m)}
                           </span>
@@ -368,7 +369,7 @@ export function MakharijCards({ ids }: { ids: string[] }) {
               {m.letterIds.length > 0 && (
                 <div className="flex flex-wrap gap-2">
                   {m.letterIds.map((lid) => (
-                    <LetterChip key={lid} letter={letterById(lid)} />
+                    <LessonLetter key={lid} letter={letterById(lid)} />
                   ))}
                 </div>
               )}

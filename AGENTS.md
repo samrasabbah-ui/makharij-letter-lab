@@ -35,6 +35,7 @@ use the editor.
 - Quranic verses are stored as word-level segments; highlight whole words only, because splitting inside an Arabic word breaks letter joining.
 - Textbook diagrams are Lovable Assets pointers in `src/assets/book/`, resolved by key through `src/lib/book-images.ts`.
 - Extracted letter recordings use asset pointer filenames matching letter IDs, so the existing media resolver associates uploads without changing lesson content.
+- Lesson audio shares one playback owner per lesson and resolves isolated letter references without splitting Arabic words or verses, so recordings cannot overlap or continue after lesson navigation.
 - Randomized quiz/game content is generated after hydration (in effects) so server and client markup match.
 - The AI tutor (`/tutor`) builds its instructions from the textbook data in `src/lib/tutor.ts` and returns strict JSON validated there, so its answers stay within the unit and render as structured cards; students' notes are kept in the browser only (no accounts).
 - Licensing, attribution, AI disclosure and audio-source facts live in `src/lib/license.ts`; the /license page and footer render from it so legal copy stays consistent.
