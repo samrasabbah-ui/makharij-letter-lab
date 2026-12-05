@@ -1,10 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, BookOpen, Gamepad2, Map, Sparkles, Type } from "lucide-react";
+import coverAsset from "@/assets/makharij-cover.jpg.asset.json";
+import bgAsset from "@/assets/makharij-bg.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { bookImage } from "@/lib/book-images";
 import { LESSONS } from "@/lib/lessons";
 import { REGIONS, REGION_STYLES, lettersOfRegion } from "@/lib/makharij";
 import { cn } from "@/lib/utils";
+
+const SITE_ORIGIN = "https://makharij-letter-lab.lovable.app";
+const COVER_URL = `${SITE_ORIGIN}${coverAsset.url}`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -17,7 +22,9 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "مخارج الحروف — تعلّم تفاعلي" },
       { property: "og:description", content: "١٧ مخرجًا في ٥ مواضع: دروس وتدريبات وألعاب لتعلّم مخارج الحروف." },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: COVER_URL },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: COVER_URL },
     ],
   }),
   component: Index,
@@ -33,9 +40,17 @@ const TOOLS = [
 function Index() {
   return (
     <div>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-hero text-primary-foreground">
-        <div className="pattern-star absolute inset-0 opacity-60" />
+      {/* Hero — غلاف الوحدة كخلفية للصفحة الأولى فقط */}
+      <section className="relative isolate overflow-hidden bg-hero text-primary-foreground">
+        <img
+          src={bgAsset.url}
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_45%] md:object-[50%_50%]"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-primary/85 via-primary/60 to-primary/85" />
+        <div className="pattern-star absolute inset-0 -z-10 opacity-30" />
         <div className="relative mx-auto grid max-w-5xl gap-8 px-4 pb-12 pt-10 md:grid-cols-[1.1fr_1fr] md:items-center md:py-16">
           <div className="min-w-0">
             <p className="inline-flex rounded-full bg-primary-foreground/10 px-3 py-1 text-xs">

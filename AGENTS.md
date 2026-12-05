@@ -39,3 +39,4 @@ use the editor.
 - Randomized quiz/game content is generated after hydration (in effects) so server and client markup match.
 - The AI tutor (`/tutor`) builds its instructions from the textbook data in `src/lib/tutor.ts` and returns strict JSON validated there, so its answers stay within the unit and render as structured cards; students' notes are kept in the browser only (no accounts).
 - Licensing, attribution, AI disclosure and audio-source facts live in `src/lib/license.ts`; the /license page and footer render from it so legal copy stays consistent.
+- The home page uses two separate cover assets: the text-free artwork (`src/assets/makharij-bg.jpg.asset.json`) as the hero background, and the titled poster (`src/assets/makharij-cover.jpg.asset.json`) for the social-share preview, so the page never shows two titles and the shared link still shows the titled cover.
