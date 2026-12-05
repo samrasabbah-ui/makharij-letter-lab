@@ -1,26 +1,45 @@
 # Makharij Letter Lab
 
-اريد منك انشاء موقع تعليمي تفاعلي لمخارج الحروف وفق المادة المرفقة في الملف
+# مخارج الحروف — مختبر التعلّم التفاعلي (Makharij Letter Lab)
 
-This project was built with [Lovable](https://lovable.dev).
+*مورد تعليمي مفتوح (Open Educational Resource - OER)* يقدّم بيئة ويب تفاعلية لتعلّم *مخارج الحروف العربية* والتدرب عليها بصرياً وتطبيقياً بأسلوب شيّق وميسّر لطلبة الصف التاسع والمهتمين باللغة العربية والتجويد.
 
-**Live app**: https://makharij-letter-lab.lovable.app
+🔗 *رابط المعاينة والتجربة المباشرة:* [https://makharij-letter-lab.lovable.app](https://makharij-letter-lab.lovable.app)
 
-## Build with Lovable
+---
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/272f5225-aeb5-43aa-ab68-151864eca771).
+## 🎯 الأهداف التعليمية
+* تمكين المتعلّم من التعرّف على المخارج الرئيسية والفرعية للحروف العربية بدقة.
+* ربط الصوت بموضعه التشريحي من خلال خريطة بصرية تفاعلية.
+* تعزيز التعلّم الذاتي والتقويم التكويني عبر أنشطة تفاعلية واختبارات فورية.
+* توفير أداة رقمية مساندة للمعلمين داخل الغرفة الصفية وفي بيئات التعلّم الإلكتروني.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+---
 
-## Development
+## 🧩 أقسام الموقع ومكوّناته
+* *الرئيسية:* مدخل بصري تفاعلي يوضح المخارج الرئيسية للحروف العربية (الجوف، الحلق، اللسان، الشفتان، الخيشوم)[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span).
+* *الدروس:* عرض منظم لمفاهيم مخارج الحروف وأقسامها مع أمثلة تطبيقية[span_2](start_span)[span_2](end_span).
+* *الحروف:* استعراض تفاعلي لكل حرف عربي وموضع خروجه وصوته[span_3](start_span)[span_3](end_span).
+* *الخريطة:* خريطة تشريحية تفاعلية لاستكشاف مواضع النطق بالضغط والمشاهدة[span_4](start_span)[span_4](end_span).
+* *اختبر نفسك:* أسئلة تفاعلية لقياس الفهم وتثبيت التعلّم ذاتياً[span_5](start_span)[span_5](end_span).
+* *المعلم والتوضيح:* إرشادات ومساعد ذكي لدعم توظيف المورد تربوياً ومساعدة الطلبة على تجاوز صعوبات النطق[span_6](start_span)[span_6](end_span)[span_7](start_span)[span_7](end_span).
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+---
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+## 👩‍🏫 الفئة المستهدفة وسياقات الاستخدام
+* *الطلبة:* الصف التاسع الأساسي، وطلبة مراحل التعليم العام الراغبون في إتقان مخارج الحروف.
+* *المعلمون:* استخدامه كنشاط استهلالي، أو وسيلة إيضاح تفاعلية في الحصة، أو واجب تطبيقي منزلي.
+* *المطوّرون والباحثون:* الاطلاع على البنية البرمجية للمورد وتكييفها لبناء موارد تعليمية مفتوحة مشابهة.
+
+---
+
+## 📜 الترخيص وإعادة الاستخدام (Open License)
+يُتاح هذا المشروع كمورد تعليمي مفتوح لدعم المعرفة والممارسات التعليمية المفتوحة:
+* *المحتوى التعليمي والتربوي:* متاح للاستخدام والمشاركة والتعديل للأغراض التعليمية مع الإشارة إلى المصدر (*CC BY 4.0*).
+* *الشيفرة البرمجية:* متاحة للاطلاع وإعادة التطوير وفق رخصة *MIT*.
+
+---
+
+## ✍️ إعداد وتطوير
+* *إعداد:* سمراء صباح
+* *الحساب على GitHub:* [samrasabbah-ui](https://github.com/samrasabbah-ui)
