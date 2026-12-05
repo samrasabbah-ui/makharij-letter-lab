@@ -33,8 +33,9 @@ export function lessonTextParts(text: string): LessonTextPart[] {
       }
       if (index > offset) parts.push({ text: segment.slice(offset, index) });
       let letterId = names.get(token) ?? chars.get(token);
-      if (madd && (token === "و" || token === "الواو")) letterId = "waw-madd";
-      if (madd && (token === "ي" || token === "الياء")) letterId = "ya-madd";
+      const after = segment.slice(index + token.length);
+      if ((madd || /^\s+الساكنة بعد ضم/u.test(after)) && (token === "و" || token === "الواو")) letterId = "waw-madd";
+      if ((madd || /^\s+الساكنة بعد كسر/u.test(after)) && (token === "ي" || token === "الياء")) letterId = "ya-madd";
       parts.push(letterId ? { text: token, letterId } : { text: token });
       offset = index + token.length;
     }

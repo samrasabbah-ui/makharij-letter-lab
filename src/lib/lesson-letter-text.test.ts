@@ -16,4 +16,13 @@ describe("lesson letter references", () => {
     expect(parts.map(p => p.text).join("")).toBe(text);
     expect(parts.filter(p => p.letterId)).toEqual([]);
   });
+  it("uses the madd waw recording in the jawf explanation shown by the student", () => {
+    expect(lessonTextParts("الواو الساكنة بعد ضم، مثل: (تَأْكُلُون).").filter(p => p.letterId).map(p => p.letterId)).toEqual(["waw-madd"]);
+  });
+  it("uses the madd ya recording in the matching jawf explanation", () => {
+    expect(lessonTextParts("الياء الساكنة بعد كسر، مثل: (المُسْتَقِيم).").filter(p => p.letterId).map(p => p.letterId)).toEqual(["ya-madd"]);
+  });
+  it("keeps the waw after fathah on the non-madd recording", () => {
+    expect(lessonTextParts("الواو الساكنة بعد فتح، مثل: (خَوْف).").filter(p => p.letterId).map(p => p.letterId)).toEqual(["waw"]);
+  });
 });
